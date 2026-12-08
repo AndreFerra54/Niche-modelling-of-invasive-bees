@@ -1,77 +1,90 @@
-# Niche-modelling-of-invasive-bees
-This repository contains R script and associated datasets used to perform ecological niche modelling analyses of invasive bee species
+# Alien Bees – Native and Invasive Distributions
 
----
+## Overview
+This repository contains an R workflow to investigate the native and invasive distributions of alien bee species, focusing on climatic niche dynamics and the ecological, geographical and phylogenetic factors associated with invasion.
 
-## Associated publication
+**Associated publication:**
+Title: To be added
 
-**Title:** *[Insert full manuscript title]*
-**Authors:** *[Insert authors]*
-**Journal:** *[Insert journal name]*
-**Year:** *[Insert year]*
-**DOI:** *[Insert DOI]*
+Authors: To be added
 
----
+Journal: To be added
 
-## Necessary files to run the statistical analyses
+Year: To be added
 
-* `Alien-Bees.R` → Main script for the full analysis pipeline
-* `Alien-bees.xlsx` → Metadata and model input data
-* `Bee_Tree.nwk` → Phylogenetic tree
-* `db_final.rds` → RDS file with presence records
-
-When the script is run, the following folders will appear:
-  * `rawdata/` → Raw and intermediate datasets (generated automatically)
-  * `results/` → Statistical outputs (e.g. models, tables)
-  * `figures/` → Maps and graphical outputs
-
----
-
-## Workflow overview
-
-1. Clone the **necessary files**
-2. Open `Alien-Bees.R` in RStudio
-3. Run:
-
-   * Section **0** → mandatory setup
-   * Sections **1–2** → ONLY for raw data dowload. Refined data are already present in `db_final.rds`
-   * Sections **3–6** → full analysis
+DOI: To be added
 
 
-The analysis pipeline is divided into modular sections:
 
-* **0 – Environment preparation** → Installs and loads required R packages, sets up directories
+## Workflow
 
-* **1 – Data download** → Retrieves occurrence records from GBIF and ALA
+The script is organised into six main modules:
 
-* **2 – Data processing** → Cleans records, assigns native/invasive status, extracts environmental variables
+### 0 – Environment Preparation
+- Install and load required R packages.
+- Set up the working directory and output folders.
 
-* **3 – Mapping** → Generates species distribution maps and global heatmaps
+### 1 – Download Records
+- Download occurrence records from GBIF and ALA.
+- Clean, merge and filter records, removing duplicates and unreliable observations.
+- Retain species with at least 30 records.
 
-* **4 – Niche modelling** → Performs PCA and calculates niche overlap and dynamics metrics
+### 2 – Assign Native and Invasive Distributions
+- Classify occurrence records as native or invasive using species metadata and geographical information.
+- Retain species with at least 15 records in each area.
+- Extract climatic variables and elevation.
 
-* **5 – Statistical models** → Runs ordinar linear and phylogenetic models
+### 3 – Mapping
+- Generate distribution maps for each species.
+- Produce global heatmaps of native and invasive records.
 
-* **6 – Plots** → Produces some of the figures used in the manuscript
+### 4 – Niche Modelling
+- Perform PCA-based climatic niche analyses.
+- Calculate niche overlap, expansion, unfilling and stability.
+- Test niche equivalency and similarity, and calculate spatial range metrics.
 
+### 5 – Models
+- Fit statistical models to investigate the factors associated with niche dynamics.
+- Perform model selection and averaging using AICc.
 
-**Note**: Data download requires GBIF and ALA credentials. Users must set GBIF credentials via *.Renviron*
+### 6 – Plots
+- Visualise niche metrics and model results.
+- Explore relationships between niche dynamics and ecological and geographical predictors.
 
----
+## Required Files
+
+The following files must be available in the working directory:
+
+- **Alien-bees.xlsx** – Excel workbook containing the species metadata and data used for statistical models (sheets: `Metadata` and `Data`).
+- **Bee_Tree.nwk** – Phylogenetic tree used for phylogenetic analyses.
+
+## Output
+
+The script automatically creates three folders:
+
+- `rawdata/` – Downloaded, cleaned and processed datasets.
+- `figures/` – Distribution maps, heatmaps and niche plots.
+- `results/` – Statistical and modelling outputs.
 
 ## Requirements
 
-The script automatically installs missing packages. R 4.4+ is highly recommended
+The workflow uses several R packages, including:
 
----
+- **Data handling:** `tidyverse`, `dplyr`, `readxl`, `openxlsx`
+- **Occurrence data:** `rgbif`, `galah`, `BeeBDC`
+- **Spatial analyses:** `sf`, `terra`, `geodata`, `geosphere`
+- **Niche modelling:** `ade4`, `ecospat`
+- **Phylogenetic analyses:** `ape`, `phytools`, `phylolm`, `MuMIn`
+- **Visualisation:** `ggplot2`, `viridis`, `patchwork`
 
+All required packages are installed automatically in Section 0.
 
 ## Contact
 
-For questions or data requests: *a.ferrari.research@gmail.com*
-
----
+Andrea Ferrari: a.ferrari.research@gmail.com
 
 ## Citation
 
-Please cite: *[Insert paper citation]* when using the script or the data
+If you use this workflow, please cite:
+
+[Insert publication reference]
