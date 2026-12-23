@@ -1,8 +1,5 @@
 # Alien Bees – Native and Invasive Distributions
 
-## Overview
-This repository contains an R workflow to investigate the native and invasive distributions of alien bee species, focusing on climatic niche dynamics and the ecological, geographical and phylogenetic factors associated with invasion.
-
 **Associated publication:**
 
 Title: To be added
